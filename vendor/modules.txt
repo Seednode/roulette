@@ -8,7 +8,7 @@ github.com/alecthomas/chroma/v2/styles
 ## explicit; go 1.22
 github.com/andybalholm/brotli
 github.com/andybalholm/brotli/matchfinder
-# github.com/dlclark/regexp2/v2 v2.14.0
+# github.com/dlclark/regexp2/v2 v2.19.0
 ## explicit; go 1.25
 github.com/dlclark/regexp2/v2
 github.com/dlclark/regexp2/v2/helpers
@@ -32,7 +32,7 @@ github.com/gen2brain/heic
 # github.com/gen2brain/jpegxl v0.6.0
 ## explicit; go 1.25.0
 github.com/gen2brain/jpegxl
-# github.com/go-viper/mapstructure/v2 v2.5.0
+# github.com/go-viper/mapstructure/v2 v2.6.0
 ## explicit; go 1.18
 github.com/go-viper/mapstructure/v2
 github.com/go-viper/mapstructure/v2/internal/errors
@@ -71,7 +71,7 @@ github.com/sagikazarmark/locafero/internal/queue
 github.com/spf13/afero
 github.com/spf13/afero/internal/common
 github.com/spf13/afero/mem
-# github.com/spf13/cast v1.10.0
+# github.com/spf13/cast v1.11.0
 ## explicit; go 1.21.0
 github.com/spf13/cast
 github.com/spf13/cast/internal

@@ -76,6 +76,8 @@ type Regexp struct {
 
 // Compile parses a regular expression and returns, if successful,
 // a Regexp object that can be used to match against text.
+// Patterns exceeding the nesting limit return a *syntax.Error with code
+// syntax.ErrNestingDepthExceeded. See OptionMaxNestingDepth.
 func Compile(expr string, options ...CompileOption) (*Regexp, error) {
 	c := newCompileConfig(options)
 	return compile(expr, c)
@@ -87,6 +89,7 @@ func compile(expr string, c compileConfig) (*Regexp, error) {
 		RegexOptions:         syntax.RegexOptions(c.regexOptions),
 		MaintainCaptureOrder: c.maintainCaptureOrder,
 		CodeGen:              c.codeGen,
+		MaxNestingDepth:      c.maxNestingDepth,
 	}
 	tree, err := syntax.Parse(expr, parseOptions)
 	if err != nil {
@@ -306,6 +309,9 @@ func (re *Regexp) findDecodedStringMatch(s string, candidate, startAt int) (*Mat
 
 // FindRunesMatchStartingAt searches the input rune slice for a Regexp match starting at the startAt index
 func (re *Regexp) FindRunesMatchStartingAt(r []rune, startAt int) (*Match, error) {
+	if startAt > len(r) {
+		return nil, errors.New("regexp2: startAt must not exceed the input length")
+	}
 	return re.run(scanFullMatch, startAt, r)
 }
 
@@ -708,7 +714,7 @@ func (re *Regexp) initCaches() {
 			}
 		},
 	}
-	if re.optimizations.MaxCachedReplacerDataEntries > 0 {
+	if re.optimizations.MaxCachedReplacerDataEntries != 0 {
 		re.replaceCache = newReplacerDataCache(re.optimizations.MaxCachedReplacerDataEntries)
 	}
 }
